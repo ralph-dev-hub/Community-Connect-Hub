@@ -1,0 +1,146 @@
+<app-home-nav-bar-component />
+<div class="marketplace-wrapper py-5">
+  <div class="container py-3">
+    
+    <!-- HEADER & SEARCH -->
+    <div class="text-center mb-5">
+      <span class="badge-pill mb-2">
+        <i class="fas fa-store me-1"></i> Community Marketplace
+      </span>
+      <h2 class="display-6 fw-bold text-dark-blue">ISILO Link-Hub Marketplace</h2>
+      <p class="text-muted mx-auto" style="max-width: 600px;">
+        Explore opportunities, rent local spaces & assets, or participate in peer-to-peer community exchanges across Zimbabwe.
+      </p>
+<!-- CALL-TO-ACTION BUTTON TO OPEN MODAL -->
+<div class="text-center mt-3">
+  <button class="btn btn-outline-primary rounded-pill px-4 py-2 fw-semibold" data-bs-toggle="modal" data-bs-target="#dealerInquiryModal">
+    <i class="fas fa-plus-circle me-1"></i> List Your Items or Services
+  </button>
+</div>
+
+<!-- DEALER INQUIRY POP-UP MODAL -->
+<div class="modal fade" id="dealerInquiryModal" tabindex="-1" aria-labelledby="dealerInquiryModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg rounded-4">
+      <div class="modal-header border-0 pb-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-4 text-center">
+        
+        <div class="modal-icon-badge mx-auto mb-3">
+          <i class="fas fa-store-alt text-primary fs-3"></i>
+        </div>
+
+        <h4 class="fw-bold text-dark-blue mb-2" id="dealerInquiryModalLabel">Become a Listed Dealer</h4>
+        <p class="text-muted small mb-4">
+          Are you looking to offer spaces, products, talents, or specialized services on ISILO Link-Hub? Get in touch with us to set up your listings.
+        </p>
+
+        <!-- FORM / ACTION SELECTION -->
+        <div class="d-grid gap-2">
+          <a [href]="getDealerWhatsAppUrl()" target="_blank" class="btn btn-whatsapp py-2.5 rounded-3 fw-bold">
+            <i class="fab fa-whatsapp me-2 fs-5"></i> Inquire via WhatsApp
+          </a>
+          <button type="button" class="btn btn-light border py-2.5 rounded-3 fw-semibold text-muted" data-bs-dismiss="modal">
+            Close
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+      <!-- SEARCH BAR -->
+      <div class="row justify-content-center mt-4">
+        <div class="col-md-8 col-lg-6">
+          <div class="input-group search-box shadow-sm rounded-pill bg-white p-1">
+            <span class="input-group-text bg-transparent border-0 ps-3">
+              <i class="fas fa-search text-muted"></i>
+            </span>
+            <input 
+              type="text" 
+              class="form-control border-0 shadow-none" 
+              placeholder="Search listings, talents, spaces..." 
+              [(ngModel)]="searchQuery" 
+              (input)="filterListings()">
+            <button class="btn btn-primary rounded-pill px-4" type="button">Search</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PORTFOLIO CATEGORY TABS -->
+    <div class="d-flex justify-content-center gap-2 mb-4 flex-wrap">
+      <button 
+        class="category-btn" 
+        [class.active]="selectedCategory === 'all'" 
+        (click)="setCategory('all')">
+        All Listings
+      </button>
+      <button 
+        class="category-btn" 
+        [class.active]="selectedCategory === 'products'" 
+        (click)="setCategory('products')">
+        <i class="fas fa-briefcase me-1"></i> Items and Products
+      </button>
+      <button 
+        class="category-btn" 
+        [class.active]="selectedCategory === 'assets'" 
+        (click)="setCategory('assets')">
+        <i class="fas fa-building me-1"></i> Spaces & Assets
+      </button>
+      <button 
+        class="category-btn" 
+        [class.active]="selectedCategory === 'exchange'" 
+        (click)="setCategory('exchange')">
+        <i class="fas fa-handshake me-1"></i> Community Exchange
+      </button>
+    </div>
+
+    <!-- LISTINGS GRID -->
+    <div class="row g-4">
+      <div *ngFor="let item of filteredListings" class="col-12 col-md-6 col-lg-4">
+        <div class="marketplace-card h-100 rounded-4 p-4 border bg-white d-flex flex-column justify-content-between">
+          <div>
+            <!-- CARD BADGE & PRICE -->
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="portfolio-tag" [ngClass]="item.category">
+                {{ item.categoryLabel }}
+              </span>
+              <span class="price-tag fw-bold">{{ item.price }}</span>
+            </div>
+
+            <!-- TITLE & DESCRIPTION -->
+            <h5 class="fw-bold text-dark-blue mb-2">{{ item.title }}</h5>
+            <p class="text-muted small mb-3">{{ item.description }}</p>
+
+            <!-- DETAILS / TAGS -->
+            <div class="d-flex align-items-center gap-3 text-muted small mb-3">
+              <span><i class="fas fa-map-marker-alt me-1 icon-accent"></i> {{ item.location }}</span>
+              <span><i class="fas fa-clock me-1 icon-accent"></i> {{ item.postedDate }}</span>
+            </div>
+          </div>
+
+          <!-- ACTIONS -->
+          <div class="pt-3 border-top d-flex gap-2">
+            <button class="btn btn-outline-primary btn-sm rounded-pill flex-grow-1" (click)="selectListing(item)">
+              View Details
+            </button>
+            <a [href]="getWhatsAppInquiryUrl(item.title)" target="_blank" class="btn btn-whatsapp-sm rounded-pill px-3">
+              <i class="fab fa-whatsapp me-1"></i> Inquiry
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- EMPTY STATE -->
+      <div *ngIf="filteredListings.length === 0" class="col-12 text-center py-5">
+        <i class="fas fa-store-slash fs-1 text-muted mb-3"></i>
+        <h5 class="text-dark-blue fw-bold">No listings found</h5>
+        <p class="text-muted small">Try searching for something else or change the category filter.</p>
+      </div>
+    </div>
+
+  </div>
+</div>

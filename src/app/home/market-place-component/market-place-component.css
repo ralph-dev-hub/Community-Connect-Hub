@@ -1,0 +1,124 @@
+:host {
+  --primary-blue: #0284c7;
+  --dark-navy: #0f172a;
+  --accent-gold: #d97706;
+  --light-bg: #f8fafc;
+}
+
+.marketplace-wrapper {
+  background-color: var(--light-bg);
+  min-height: 100vh;
+}
+
+.text-dark-blue {
+  color: var(--dark-navy);
+}
+
+.icon-accent {
+  color: var(--primary-blue);
+}
+
+.badge-pill {
+  display: inline-block;
+  background: #e0f2fe;
+  color: var(--primary-blue);
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* SEARCH BOX */
+.search-box {
+  border: 1px solid #e2e8f0;
+}
+
+/* CATEGORY TABS */
+.category-btn {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: var(--dark-navy);
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.category-btn:hover,
+.category-btn.active {
+  background: var(--primary-blue);
+  color: #ffffff;
+  border-color: var(--primary-blue);
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+}
+
+/* CARDS */
+.marketplace-card {
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.marketplace-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+  border-color: var(--primary-blue) !important;
+}
+
+.portfolio-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.portfolio-tag.talent {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.portfolio-tag.assets {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.portfolio-tag.exchange {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.price-tag {
+  color: var(--dark-navy);
+  font-size: 0.95rem;
+}
+
+/* WHATSAPP BUTTON */
+.btn-whatsapp-sm {
+  background: #25d366;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: none;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.btn-whatsapp-sm:hover {
+  background: #1da851;
+  color: #ffffff;
+}
+.modal-icon-badge {
+  width: 60px;
+  height: 60px;
+  background-color: #e0f2fe;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  background: #ffffff;
+}

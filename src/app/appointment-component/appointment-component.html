@@ -1,0 +1,184 @@
+<div class="booking-section py-5">
+  <div class="container py-4">
+    <div class="row gx-5 align-items-center">
+
+      <!-- LEFT COLUMN: 3D CALLOUT & QUICK LINKS -->
+      <div class="col-lg-6 mb-5 mb-lg-0">
+        <div class="hero-card-3d" (mousemove)="onMouseMove($event)" (mouseleave)="onMouseLeave($event)" #heroCard>
+          <div class="glass-card p-4 p-md-5">
+            <span class="badge-pill mb-3">
+              <i class="fas fa-bolt me-1"></i> Instant Booking
+            </span>
+            <h1 class="display-6 fw-bold text-white mb-3">Schedule Your Tech & Consulting Session</h1>
+            <p class="text-light-blue mb-4">
+              Get direct support for hardware deployments, enterprise software, marketplace solutions, or data
+              analytics.
+            </p>
+
+            <!-- 3D FLOATING GRAPHIC CONTAINER -->
+            <div class="graphic-3d-wrapper text-center my-4">
+              <div class="floating-orb orb-1"></div>
+              <div class="floating-orb orb-2"></div>
+              <div class="icon-3d-box">
+                <i class="fas fa-calendar-check"></i>
+              </div>
+            </div>
+
+            <!-- WHATSAPP FAST ACTION -->
+            <div class="d-grid gap-3 d-sm-flex justify-content-sm-start mt-4">
+              <a href="https://wa.me/263779095453?text=Hi Ralph%21%20I%20am%20reaching%20out%20to%20learn%20more%20about%20your%20services%20at%20ISILO%20Link-Hub."
+                target="_blank" class="btn btn-whatsapp rounded-pill px-4 py-3 fw-bold">
+                <i class="fab fa-whatsapp me-2 fs-5"></i> Book via WhatsApp
+              </a>
+              <a class="btn btn-glass-outline rounded-pill px-4 py-3 fw-semibold" href="/home">
+                <i class="fas fa-home me-2"></i> Home
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: APPOINTMENT FORM -->
+      <div class="col-lg-6">
+        <div class="form-glass-card p-4 p-md-5 rounded-4 shadow-lg">
+          <div class="text-center mb-4">
+            <h2 class="fw-bold text-dark-blue">Book An Appointment</h2>
+            <p class="text-muted small">Fill in the details below and we will confirm your session.</p>
+          </div>
+
+          <form #appointmentForm="ngForm" (ngSubmit)="bookAppointment(appointmentForm)" method="post">
+            <div class="row g-3">
+
+              <!-- Identity -->
+              <div class="col-12 col-sm-6">
+                <div class="form-floating">
+                  <select class="form-select custom-input" id="identitySelect" name="identity"
+                    [(ngModel)]="appointment.identity" required #identity="ngModel">
+                    <option value="" disabled selected>Select option</option>
+                    <option value="individual">An individual</option>
+                    <option value="profit">A profit-making entity</option>
+                    <option value="nonprofit">A non-profit making entity</option>
+                  </select>
+                  <label for="identitySelect">You identify as</label>
+                </div>
+                <div *ngIf="identity.invalid && identity.touched" class="field-error">
+                  Identity is required.
+                </div>
+              </div>
+
+              <!-- Preference -->
+              <div class="col-12 col-sm-6">
+                <div class="form-floating">
+                  <select class="form-select custom-input" id="preferenceSelect" name="preference"
+                    [(ngModel)]="appointment.preference" required #preference="ngModel">
+                    <option value="" disabled selected>Select mode</option>
+                    <option value="call">Direct Call</option>
+                    <option value="email">Email</option>
+                    <option value="meeting">Physical meeting</option>
+                  </select>
+                  <label for="preferenceSelect">Preference</label>
+                </div>
+                <div *ngIf="preference.invalid && preference.touched" class="field-error">
+                  Preference is required.
+                </div>
+              </div>
+
+              <!-- Name -->
+              <div class="col-12 col-sm-6">
+                <div class="form-floating">
+                  <input type="text" class="form-control custom-input" id="nameInput" placeholder="Your Name"
+                    name="name" [(ngModel)]="appointment.name" required minlength="3" #name="ngModel">
+                  <label for="nameInput">Your Name</label>
+                </div>
+                <div *ngIf="name.invalid && name.touched" class="field-error">
+                  Name is required (min 3 chars).
+                </div>
+              </div>
+
+              <!-- Phone -->
+              <div class="col-12 col-sm-6">
+                <div class="form-floating">
+                  <input type="tel" class="form-control custom-input" id="phoneInput" placeholder="Phone Number"
+                    name="phone" [(ngModel)]="appointment.phone" required pattern="^[0-9]{7,15}$" #phone="ngModel">
+                  <label for="phoneInput">Phone Number</label>
+                </div>
+                <div *ngIf="phone.invalid && phone.touched" class="field-error">
+                  Valid phone required (7–15 digits).
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="col-12">
+                <div class="form-floating">
+                  <input type="email" class="form-control custom-input" id="emailInput" placeholder="Your Email"
+                    name="email" [(ngModel)]="appointment.email" required email #email="ngModel">
+                  <label for="emailInput">Your Email</label>
+                </div>
+                <div *ngIf="email.invalid && email.touched" class="field-error">
+                  Valid email address required.
+                </div>
+              </div>
+
+              <!-- Date -->
+              <div class="col-12 col-sm-6">
+                <div class="form-floating">
+                  <input type="date" class="form-control custom-input" id="dateInput" name="date"
+                    [(ngModel)]="appointment.date" required #date="ngModel">
+                  <label for="dateInput">Date</label>
+                </div>
+                <div *ngIf="date.invalid && date.touched" class="field-error">
+                  Date is required.
+                </div>
+              </div>
+
+              <!-- Time -->
+              <div class="col-12 col-sm-6">
+                <div class="form-floating">
+                  <input type="time" class="form-control custom-input" id="timeInput" name="time"
+                    [(ngModel)]="appointment.time" required #time="ngModel">
+                  <label for="timeInput">Time</label>
+                </div>
+                <div *ngIf="time.invalid && time.touched" class="field-error">
+                  Time is required.
+                </div>
+              </div>
+
+              <!-- Booking Message -->
+              <div class="col-12">
+                <div class="form-floating">
+                  <textarea class="form-control custom-input" id="messageInput" placeholder="Booking message"
+                    style="height: 110px;" name="message" [(ngModel)]="appointment.message" required minlength="10"
+                    maxlength="150" #message="ngModel"></textarea>
+                  <label for="messageInput">Booking Message</label>
+                </div>
+                <div *ngIf="message.invalid && message.touched" class="field-error">
+                  Message required (10–150 characters).
+                </div>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="col-12 mt-4">
+                <button class="btn btn-submit w-100 py-3 rounded-3 fw-bold" type="submit"
+                  [disabled]="appointmentForm.invalid">
+                  <span>Confirm Appointment</span>
+                  <i class="fas fa-paper-plane ms-2"></i>
+                </button>
+              </div>
+
+            </div>
+          </form>
+
+          <!-- Feedback Alerts -->
+          <div *ngIf="confirmationMessage" class="alert alert-success mt-3 rounded-3">
+            <i class="fas fa-check-circle me-2"></i>{{ confirmationMessage }}
+          </div>
+          <div *ngIf="errorMessage" class="alert alert-danger mt-3 rounded-3">
+            <i class="fas fa-exclamation-circle me-2"></i>{{ errorMessage }}
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

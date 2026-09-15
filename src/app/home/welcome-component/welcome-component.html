@@ -1,0 +1,186 @@
+<div class="welcome-container">
+
+<!-- HERO CAROUSEL SECTION -->
+<section class="hero-carousel" (mouseenter)="stopAutoScroll()" (mouseleave)="startAutoScroll()">
+  <div class="carousel-inner">
+    <div 
+      *ngFor="let slide of slides; let i = index" 
+      class="carousel-slide" 
+      [class.active]="i === currentSlide"
+      [style.background-image]="'linear-gradient(rgba(10, 37, 64, 0.55), rgba(10, 37, 64, 0.75)), url(' + slide.image + ')'">
+      
+      <div class="slide-content">
+        <span class="slide-badge">{{ slide.badge }}</span>
+        <h1 class="slide-title">{{ slide.title }}</h1>
+        <p class="slide-subtitle">{{ slide.subtitle }}</p>
+        
+
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Carousel Navigation Controls -->
+  <button class="carousel-control prev" (click)="prevSlide()" aria-label="Previous Slide">&#10094;</button>
+  <button class="carousel-control next" (click)="nextSlide()" aria-label="Next Slide">&#10095;</button>
+
+  <!-- Carousel Indicators -->
+  <div class="carousel-indicators">
+    <span 
+      *ngFor="let slide of slides; let i = index" 
+      class="indicator" 
+      [class.active]="i === currentSlide"
+      (click)="goToSlide(i)">
+    </span>
+  </div>
+</section>
+
+  <!-- TURNKEY BUNDLES SECTION -->
+  <section class="section turnkey-section">
+    <div class="section-header">
+      <h2>ISILO Link-Hub Core Business</h2>
+      <p>Turnkey Hardware & Software Packages - Complete deployment kits supported by our Youth Techno-Agent Field Network.</p>
+    </div>
+
+    <div class="packages-grid">
+      <!-- Package 1 -->
+      <div class="package-card highlighted">
+        <div class="package-badge">Micro-Business</div>
+        <h3>Informal Sector Hub-in-a-Box</h3>
+        <p class="pkg-subtitle">Complete commercial operational kit for market syndicates & retail bays.</p>
+        <ul class="pkg-features">
+          <li><strong>Starlink Broadband:</strong> High-speed satellite connectivity + rugged enclosure</li>
+          <li><strong>Smart POS Terminal:</strong> 10" Industrial Android Tablet with Isilo POS App</li>
+          <li><strong>Mobile Payments:</strong> Built-in EcoCash & InnBucks payment integration</li>
+          <li><strong>Field Support:</strong> 2-week on-site Techno-Agent setup & training</li>
+        </ul>
+        <a [routerLink]="['/contact-us']" class="btn btn-primary full-width">Request Hub Kit</a>
+      </div>
+
+<!-- Package 2 -->
+<div class="package-card">
+  <div class="package-badge secondary">Education</div>
+  <h3>School Portal & Smart ID Bundle</h3>
+  <p class="pkg-subtitle">End-to-end administration & connectivity solution for institutions.</p>
+  <ul class="pkg-features">
+    <li><strong>Campus Broadband:</strong> Content-filtered Starlink Kit & security router</li>
+    <li><strong>Smart ID Badge System:</strong> Thermal PVC ID Card Printer + Camera</li>
+    <li><strong>School Portal:</strong> Attendance, fee receipts & WhatsApp parent bot</li>
+    <li><strong>Onboarding:</strong> On-site database migration & staff training</li>
+  </ul>
+
+  <!-- Action Buttons Container -->
+  <div class="package-actions">
+    <a href="/home/hub-in-a-box-link-hub"
+      class="btn btn-secondary full-width" >
+      Learn More
+    </a>
+    <hr class="divider">
+
+   <!--  <a href="/registered-schools"
+      class="btn btn-success full-width" >
+      <i class="bi bi-building"></i> View Registered Schools
+    </a> -->
+  </div>
+</div>
+    </div>
+  </section>
+
+  <!-- BUSINESS AREAS SECTION -->
+  <section class="section business-areas">
+    <div class="section-header">
+      <h2>Community Marketplace & Trade-Civic Linkages</h2>
+      <p>Integrated solutions powering local commerce, enterprise, and connectivity.</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="area-card" *ngFor="let area of businessAreas">
+        <div class="card-icon">
+          <i [class]="'bi ' + area.icon"></i>
+        </div>
+        <h3 class="card-title">{{ area.title }}</h3>
+        <p class="card-desc">{{ area.description }}</p>
+        <div class="tag-list">
+          <span class="tag" *ngFor="let tag of area.tags">{{ tag }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALL TO ACTION BANNER -->
+  <section class="cta-banner">
+    <div class="cta-content">
+      <h2>Ready to Expand Your Enterprise?</h2>
+      <p>Join hundreds of verified merchants, artisans, and institutions using Isilo Link Hub.</p>
+      <button class="btn btn-gold" (click)="contactUs()">Get Started Today</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- FLOATING CHATBOT WIDGET -->
+<div class="chatbot-wrapper" [class.open]="isChatOpen">
+  
+  <!-- CHAT WINDOW -->
+  <div class="chat-window" *ngIf="isChatOpen">
+    <div class="chat-header">
+      <div class="chat-title-group">
+        <div class="avatar">
+          <i class="bi bi-robot"></i>
+        </div>
+        <div>
+          <h4>Isilo Assistant</h4>
+          <span class="online-status"><span class="dot"></span> Active Now</span>
+        </div>
+      </div>
+      <button class="chat-close-btn" (click)="toggleChat()" aria-label="Close Chat">&times;</button>
+    </div>
+
+    <!-- MESSAGES DISPLAY CONTAINER -->
+    <div class="chat-body" #scrollContainer>
+      <div 
+        *ngFor="let msg of chatMessages" 
+        class="chat-message-row" 
+        [class.user]="msg.sender === 'user'" 
+        [class.bot]="msg.sender === 'bot'">
+        
+        <div class="message-bubble">
+          <p>{{ msg.text }}</p>
+          <span class="msg-time">{{ msg.time }}</span>
+        </div>
+
+        <!-- QUICK OPTION CHIPS -->
+        <div class="quick-options" *ngIf="msg.options && msg.options.length">
+          <button 
+            *ngFor="let opt of msg.options" 
+            class="chip-btn" 
+            (click)="handleOptionClick(opt.action)">
+            {{ opt.label }}
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CHAT INPUT FIELD -->
+    <div class="chat-footer">
+      <input 
+        type="text" 
+        class="chat-input" 
+        placeholder="Type a message..." 
+        [(ngModel)]="userMessage" 
+        (keyup.enter)="sendMessage()" />
+      <button class="send-btn" (click)="sendMessage()" [disabled]="!userMessage.trim()">
+        <i class="bi bi-send-fill"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- FLOATING TRIGGER BUTTON -->
+  <button class="chat-trigger-btn" (click)="toggleChat()" aria-label="Open Chatbot">
+    <i class="bi" [class.bi-chat-dots-fill]="!isChatOpen" [class.bi-x-lg]="isChatOpen"></i>
+    <span class="badge-pulse" *ngIf="!isChatOpen"></span>
+  </button>
+
+</div>

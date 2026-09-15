@@ -1,0 +1,44 @@
+.custom-btn {
+  margin-right: 16px; /* space between buttons */
+  padding: 10px 20px; /* consistent padding */
+  text-transform: none; /* keep text readable */
+}
+
+.mat-icon {
+  margin-right: 6px; /* space between icon and text */
+  vertical-align: middle;
+}
+
+
+.custom-btn {
+  margin-right: 16px;
+  padding: 10px 20px;
+  text-transform: none;
+}
+
+.user-info {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 500;
+  margin-left: 12px;
+  color: #1976d2;
+}
+
+.user-avatar {
+  width: 48px;   /* bigger size */
+  height: 48px;
+  border-radius: 50%; /* circular face */
+  margin-right: 8px;
+  object-fit: cover;
+}
+
+.user-name {
+  font-size: 20px;   /* bigger text */
+  font-weight: 600;  /* bold for emphasis */
+}
+
+.logout-btn {
+  margin-left: 12px; /* extra spacing if needed */
+  padding: 8px 16px;
+}
+

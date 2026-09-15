@@ -1,0 +1,12 @@
+/* Smaller button style */
+.btn-sm-custom {
+  padding: 4px 10px;       /* less padding */
+  font-size: 0.85rem;      /* smaller text */
+  line-height: 1.2;        /* tighter line height */
+  border-radius: 4px;      /* slightly rounded corners */
+}
+
+.btn-sm-custom i {
+  font-size: 0.9rem;       /* smaller icon */
+  margin-right: 4px;       /* space between icon and text */
+}

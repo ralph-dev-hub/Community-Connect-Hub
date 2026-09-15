@@ -1,0 +1,200 @@
+:host {
+  --primary-blue: #0284c7;
+  --dark-blue-bg: #0f172a;
+  --card-blue-bg: #1e293b;
+  --light-blue-accent: #bae6fd;
+  --text-light: #f8fafc;
+  --text-muted: #94a3b8;
+  --gold-accent: #e0a96d;
+}
+
+.site-footer {
+  background-color: var(--dark-blue-bg);
+  color: var(--text-light);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  padding-top: 50px;
+  border-top: 3px solid var(--primary-blue);
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px 40px 24px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  gap: 32px;
+}
+
+.logo-text {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--text-light);
+}
+
+.logo-text .highlight {
+  color: var(--gold-accent);
+}
+
+.footer-about {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 14px 0 20px 0;
+}
+
+.social-links {
+  display: flex;
+  gap: 12px;
+}
+
+.social-icon {
+  width: 36px;
+  height: 36px;
+  background-color: var(--card-blue-bg);
+  color: var(--light-blue-accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.social-icon:hover {
+  background-color: var(--primary-blue);
+  color: #ffffff;
+}
+
+.footer-heading {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--light-blue-accent);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 10px;
+}
+
+.footer-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--text-light);
+}
+
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+
+.contact-list i {
+  color: var(--primary-blue);
+  font-size: 1.1rem;
+}
+
+.contact-list a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.contact-list a:hover {
+  color: var(--text-light);
+}
+
+.footer-bottom {
+  background-color: #090d16;
+  padding: 16px 0;
+  border-top: 1px solid var(--card-blue-bg);
+}
+
+.bottom-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.legal-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  margin-left: 16px;
+}
+
+.legal-links a:hover {
+  color: var(--text-light);
+}
+
+@media (max-width: 768px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .bottom-container {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .legal-links a {
+    margin: 0 8px;
+  }
+}
+/* SOCIAL MEDIA ICON VISIBILITY FIX */
+.social-links {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.social-links .social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #1e293b;         /* Visible dark blue circle container */
+  color: #bae6fd !important;         /* High-contrast light blue icon color */
+  font-size: 1.1rem;
+  text-decoration: none;
+  border: 1px solid #0284c7;         /* Subtle sky-blue accent border */
+  transition: all 0.3s ease;
+}
+
+.social-links .social-icon:hover {
+  background-color: #0284c7;        /* Bright blue background on hover */
+  color: #ffffff !important;         /* Pure white icon on hover */
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
+}

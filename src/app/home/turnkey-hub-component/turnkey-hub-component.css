@@ -1,0 +1,121 @@
+:host {
+  --primary-navy: #0a2540;
+  --secondary-blue: #0073e6;
+  --accent-gold: #ffc107;
+  --whatsapp-green: #25d366;
+  --light-bg: #f8f9fa;
+  --dark-blue: #0a2540;
+}
+
+.text-dark-blue {
+  color: var(--primary-navy);
+}
+
+.text-light-blue {
+  color: #c0d4ea;
+}
+
+.text-gold {
+  color: var(--accent-gold);
+}
+
+.bg-dark-blue {
+  background-color: var(--primary-navy);
+}
+
+.bg-gold {
+  background-color: var(--accent-gold);
+}
+
+.max-w-750 {
+  max-width: 750px;
+}
+
+.tracking-wider {
+  letter-spacing: 0.05em;
+}
+
+.fs-7 {
+  font-size: 0.75rem;
+}
+
+/* HERO SECTION */
+.turnkey-hero {
+  background: linear-gradient(135deg, #0a2540 0%, #004080 100%);
+}
+
+.stat-pill {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.5rem 1.25rem;
+  border-radius: 50rem;
+  font-size: 0.9rem;
+  backdrop-filter: blur(4px);
+}
+
+/* CARDS STYLING */
+.package-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: #ffffff;
+}
+
+.package-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+.highlighted-card {
+  border: 2px solid var(--accent-gold) !important;
+}
+
+.package-card-header {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.feature-icon-box {
+  width: 42px;
+  height: 42px;
+  background-color: #f0f7ff;
+  color: var(--secondary-blue);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+/* BUTTONS */
+.btn-whatsapp-primary {
+  background-color: var(--whatsapp-green);
+  color: #fff;
+  transition: background-color 0.2s ease;
+}
+
+.btn-whatsapp-primary:hover {
+  background-color: #1eb954;
+  color: #fff;
+}
+
+.btn-whatsapp-outline {
+  border: 2px solid var(--whatsapp-green);
+  color: var(--whatsapp-green);
+  background-color: transparent;
+  transition: all 0.2s ease;
+}
+
+.btn-whatsapp-outline:hover {
+  background-color: var(--whatsapp-green);
+  color: #fff;
+}
+
+.btn-gold {
+  background-color: var(--accent-gold);
+  color: #000;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-gold:hover {
+  background-color: #e0a800;
+  color: #000;
+  transform: scale(1.02);
+}

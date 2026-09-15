@@ -1,0 +1,45 @@
+<!-- Responsive Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <!-- Logo -->
+        <a class="navbar-brand" href="/welcome">
+            <img src="assets/img/logos/logo-footer.png" width="341" alt="logo" />
+        </a>
+
+        <!-- Toggler for mobile -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topNav"
+            aria-controls="topNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Collapsible content -->
+        <div class="collapse navbar-collapse justify-content-end" id="topNav">
+            <div class="nav-buttons d-flex flex-column flex-lg-row align-items-start align-items-lg-center">
+
+                <!-- /welcome: show both -->
+                <ng-container>
+                    <span class="mx-2 d-none d-lg-block"></span>
+                    <button (click)="goToRetailers()" class="btn btn-outline-secondary my-2 my-sm-0">
+                        Retailers</button>
+                    <span class="mx-2 d-none d-lg-block"></span>
+                    <button (click)="goToSchools()" class="btn btn-outline-warning my-2 my-sm-0">
+                        Schools</button>
+                    <span class="mx-2 d-none d-lg-block"></span>
+                    <button (click)="goToServiceProviders()" class="btn btn-outline-success my-2 my-sm-0">
+                        Artisans</button>
+                </ng-container>
+
+            </div>
+        </div>
+    </div>
+</nav>
+
+
+
+<div class="dashboard">
+
+</div>
+<router-outlet></router-outlet>
+
+
+<app-app-footer />

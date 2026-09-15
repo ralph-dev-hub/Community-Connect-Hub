@@ -1,0 +1,49 @@
+<div class="login-container">
+  <h2 class="login-title">{{ schoolName }}</h2>
+  Have you created an account with a school-affiliated student ID? If so, use your credentials to log in.
+  <!-- Username/Password Login -->
+  <form (ngSubmit)="loginWithCredentials()" #loginForm="ngForm" class="login-form">
+    <input [(ngModel)]="regId" name="registrationId" placeholder="Registration ID number" required />
+    <input [(ngModel)]="password" name="password" type="password" placeholder="Password" required />
+    <button mat-raised-button color="accent" class="login-btn" type="submit">
+      Login
+    </button>
+    <div class="error-message" *ngIf="errorMessage && errorMessage !== 'hide'">
+    {{ errorMessage }}
+    </div>
+
+    <div class="btn btn-link" *ngIf="errorMessage && errorMessage !== 'hide'">
+      <button class="btn btn-link" (click)="goBackToSchoolsList()">Back to Schools List</button>
+    </div>
+
+    <div class="success-message" *ngIf="successMessage && successMessage !== 'hide'">
+      {{ successMessage }}
+    </div>
+
+  </form>
+
+  <!-- Divider -->
+  <div class="divider">
+    <span>OR</span>
+  </div>
+
+  <!-- Google Sign-In -->
+  <!--   <div class="login-button">
+    <button mat-raised-button color="primary" class="google-btn" (click)="signInWithGoogle()">
+      <img src="https://cdn1.iconfinder.com/data/icons/google-s-logo/150/Google_Icons-09-512.png" alt="Google"
+        class="google-icon" />
+      Sign in with Google
+    </button>
+  </div> -->
+
+  <!-- Signup Link -->
+  <div class="signup-link">
+    <span>Don't have an account?</span>
+    <a (click)="goToSignup(schoolCode)">Create one here</a>
+  </div>
+  <!-- Divider -->
+  <div class="divider">
+    <span></span>
+  </div>
+
+</div>

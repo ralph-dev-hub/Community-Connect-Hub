@@ -1,0 +1,27 @@
+<section class="py-6">
+  <div class="container">
+    <h1 class="header-title display-4 header text-start mb-5">Registered Schools</h1>
+
+    <!-- Scroll wrapper -->
+    <div class="scroll-wrapper">
+      <div class="scroll-content">
+        <!-- Card 1 -->
+
+        <div class="card card-sm border-0" *ngFor="let school of schools; let i = index">
+          <mat-card class="display-card" appearance="outlined">
+            <div class="position-relative">
+              <img class="w-100" [src]="getCardImage(i)" alt="courses" />
+              <div class="ps-6"><span class="badge bg-primary rounded-0">Access School Portal</span></div>
+            </div>
+            <div class="card-body">
+              <h5 class="fw-bold">{{ school.name }}</h5>
+              <a class="text-muted stretched-link text-decoration-none" (click)="selectSchool(school)">{{ school.type }} </a>
+            </div>
+          </mat-card>
+        </div>
+
+
+      </div>
+    </div>
+  </div>
+</section>

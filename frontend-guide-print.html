@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Isilo Frontend Developer Guide</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 14mm;
+      }
+      html, body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #1f2937;
+        background: #ffffff;
+      }
+      body {
+        padding: 0;
+      }
+      .page {
+        width: 210mm;
+        min-height: 297mm;
+        box-sizing: border-box;
+        padding: 16mm 16mm 14mm 16mm;
+        page-break-after: always;
+        position: relative;
+      }
+      .page:last-child {
+        page-break-after: auto;
+      }
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid #e5e7eb;
+        padding-bottom: 6mm;
+        margin-bottom: 8mm;
+        font-size: 11px;
+        color: #475569;
+      }
+      h1, h2, h3, h4 { margin: 0 0 3mm 0; color: #0f172a; }
+      h1 { font-size: 24px; }
+      h2 { font-size: 18px; }
+      h3 { font-size: 14px; }
+      p, li { font-size: 11px; line-height: 1.5; }
+      ul { margin: 0 0 2mm 0; padding-left: 6mm; }
+      li { margin-bottom: 1.5mm; }
+      .section { margin-bottom: 6mm; }
+      .pill {
+        display: inline-block;
+        padding: 1.5mm 3mm;
+        background: #eef2ff;
+        color: #3730a3;
+        border-radius: 4px;
+        font-size: 10px;
+        font-weight: bold;
+        margin-bottom: 3mm;
+      }
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6mm;
+      }
+      .small { font-size: 10px; }
+      .muted { color: #475569; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="header">
+        <div>Isilo Frontend Developer Guide</div>
+        <div>Page 1 / 6</div>
+      </div>
+      <h1>Frontend Overview</h1>
+      <div class="section">
+        <div class="pill">Scope</div>
+        <p>This guide focuses on the Angular frontend used by the Isilo web application. It covers the public website experience, routing structure, page composition, booking form flow, and the styling/state patterns used across the app.</p>
+        <p>The frontend is built with Angular 21, TypeScript, Bootstrap-based styling, Angular Router, RxJS, and HttpClient. The key user journeys include landing page discovery, service browsing, marketplace exploration, link-hub access, and appointment booking.</p>
+      </div>
+      <div class="section">
+        <h3>Key points</h3>
+        <ul>
+          <li>Frontend stack: Angular 21, TypeScript, Bootstrap, Angular Router, RxJS, HttpClient.</li>
+          <li>Primary user journeys: marketing, discovery, marketplace browsing, contact, and appointment submission.</li>
+          <li>Main files: src/app/app.routes.ts, app.ts, app.html, services/appointments.service.ts, appointment-component.ts.</li>
+          <li>Development workflow: cd frontend, npm install, npm start.</li>
+        </ul>
+      </div>
+      <div class="section">
+        <h3>System structure</h3>
+        <ul>
+          <li>src/app/app.routes.ts manages route configuration for the entire site.</li>
+          <li>Each page is a feature-oriented component with its own template and stylesheet.</li>
+          <li>Page-level state is usually stored locally inside component classes.</li>
+          <li>Business API calls are centralized in the appointments service.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="page">
+      <div class="header">
+        <div>Isilo Frontend Developer Guide</div>
+        <div>Page 2 / 6</div>
+      </div>
+      <h1>Component-by-Component Guide</h1>
+      <div class="section">
+        <h3>App shell and route layer</h3>
+        <ul>
+          <li><strong>app.ts</strong>: application bootstrap component that initializes the Angular app shell.</li>
+          <li><strong>app.html</strong>: root layout wrapper used to render global application structure.</li>
+          <li><strong>app.css</strong>: global styles and shared theme rules for spacing, colors, and general UI behavior.</li>
+          <li><strong>app.routes.ts</strong>: central route map for /home, /contact-us, /about-us, and fallbacks.</li>
+        </ul>
+      </div>
+      <div class="section">
+        <h3>Navigation</h3>
+        <ul>
+          <li><strong>nav-bar-component.html</strong>: sticky header with brand area, mobile toggle, and card-style navigation links.</li>
+          <li>Key links include Home, Services, and Contact Us.</li>
+          <li><strong>home-nav-bar-component.ts</strong>: navigation methods that route users among home child pages.</li>
+          <li>Navigation is design-led and conversion-focused, emphasizing quick travel across the site.</li>
+        </ul>
+      </div>
+      <div class="section">
+        <h3>Home shell</h3>
+        <ul>
+          <li><strong>home-component.ts</strong>: main container for the home experience.</li>
+          <li>It uses RouterModule and nested routes to render page sections without duplicating the root layout.</li>
+          <li>The children are defaulted to the welcome section.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="page">
+      <div class="header">
+        <div>Isilo Frontend Developer Guide</div>
+        <div>Page 3 / 6</div>
+      </div>
+      <h1>Content pages and feature components</h1>
+      <div class="section">
+        <h3>Welcome page</h3>
+        <ul>
+          <li><strong>welcome-component.ts</strong>: main landing page for the brand and services.</li>
+          <li>Features a rotating carousel of slides with titles, subtitles, and badge labels.</li>
+          <li>Has business-area cards for opportunity and talent, space and assets, and community exchange.</li>
+          <li>Lifecycle hooks start and stop an auto-scroll timer for the hero carousel.</li>
+        </ul>
+      </div>
+      <div class="section">
+        <h3>Marketplace page</h3>
+        <ul>
+          <li><strong>market-place-component.ts</strong>: listing board with category and text filtering.</li>
+          <li>Tracks searchQuery and selectedCategory state.</li>
+          <li>Renders listings with fields such as title, category, price, location, and posted date.</li>
+          <li>Provides WhatsApp inquiry links for quick user outreach.</li>
+        </ul>
+      </div>
+      <div class="section">
+        <h3>Link Hub page</h3>
+        <ul>
+          <li><strong>link-hub-component.ts</strong>: directory page combining members and jobs.</li>
+          <li>Supports activeTab switching between members and jobs.</li>
+          <li>Supports layoutMode switching between grid and list views.</li>
+          <li>Offers search and filtering for both professional profiles and job openings.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="page">
+      <div class="header">
+        <div>Isilo Frontend Developer Guide</div>
+        <div>Page 4 / 6</div>
+      </div>
+      <h1>Page Feature Map</h1>
+      <div class="section">
+        <h3>Route map</h3>
+        <ul>
+          <li><strong>/</strong> -> redirects to /home.</li>
+          <li><strong>/home</strong> -> main landing shell with nested child routes.</li>
+          <li><strong>/home/welcome</strong> -> marketing landing page with banner carousel and business overview cards.</li>
+          <li><strong>/home/marketplace</strong> -> searchable listings for talent, assets, and exchange opportunities.</li>
+          <li><strong>/home/link-hub</strong> -> relationship directory and jobs board for service discovery and hiring.</li>
+          <li><strong>/contact-us</strong> -> appointment booking page and conversion route.</li>
+          <li><strong>/about-us</strong> -> company and mission information.</li>
+          <li><strong>fallback route</strong> -> redirects to /home/welcome.</li>
+        </ul>
+      </div>
+      <div class="section">
+        <h3>User intent by page</h3>
+        <ul>
+          <li>Home page: understand the brand and discover entry points.</li>
+          <li>Welcome page: build trust and explain the business model.</li>
+          <li>Marketplace page: browse offers and filter by category.</li>
+          <li>Link Hub page: connect with professionals and review opportunities.</li>
+          <li>Contact page: submit request details and start a booking conversation.</li>
+          <li>About page: gain confidence before engaging with the business.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="page">
+      <div class="header">
+        <div>Isilo Frontend Developer Guide</div>
+        <div>Page 5 / 6</div>
+      </div>
+      <h1>Developer Notes for Styling and State</h1>
+      <div class="section">
+        <h3>Styling approach</h3>
+        <ul>
+          <li>The app uses Bootstrap utilities for layout, spacing, responsiveness, and consistent UI behavior.</li>
+          <li>Component-specific CSS files handle custom visual treatment, brand styling, and page-level polish.</li>
+          <li>Custom interaction patterns include card hover states, hero transforms, and motion-based effects on booking cards.</li>
+          <li>This keeps styling scoped to the components that own the experiences, which is good for a modular Angular app.</li>
+        </ul>
+      </div>
+      <div class="section">
+        <h3>State management</h3>
+        <ul>
+          <li>There is no central global state library in the current frontend architecture.</li>
+          <li>Local component state is used for carousel state, filtering, layout, and booking form messages.</li>
+          <li>Examples include currentSlide in welcome-component.ts, selectedCategory in market-place-component.ts, activeTab in link-hub-component.ts, and appointment data in appointment-component.ts.</li>
+          <li>For a small-to-medium business app, this is a practical and maintainable choice.</li>
+        </ul>
+      </div>
+      <div class="section">
+        <h3>Recommended patterns</h3>
+        <ul>
+          <li>Keep route logic centralized in app.routes.ts.</li>
+          <li>Keep API calls inside the service layer, not inside component logic.</li>
+          <li>Use interfaces for structured data objects such as Appointment, MarketplaceItem, and NetworkMember.</li>
+          <li>Reserve global state for cross-page data when the app grows beyond the current scope.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="page">
+      <div class="header">
+        <div>Isilo Frontend Developer Guide</div>
+        <div>Page 6 / 6</div>
+      </div>
+      <h1>Development Workflow and Key Files</h1>
+      <div class="section">
+        <h3>Local development</h3>
+        <ul>
+          <li>Install dependencies: cd frontend && npm install</li>
+          <li>Run locally: npm start</li>
+          <li>Build: npm run build</li>
+          <li>Test: npm test</li>
+          <li>Expected URL: http://localhost:4200</li>
+        </ul>
+      </div>
+      <div class="section">
+        <h3>Key files to know</h3>
+        <ul>
+          <li>src/app/app.routes.ts – route configuration</li>
+          <li>src/app/appointment-component/appointment-component.ts – appointment booking logic</li>
+          <li>src/app/services/appointments.service.ts – API gateway for booking and CRUD calls</li>
+          <li>src/app/home/welcome-component/welcome-component.ts – landing page behavior</li>
+          <li>src/app/home/market-place-component/market-place-component.ts – listings and filtering logic</li>
+          <li>src/app/home/link-hub-component/link-hub-component.ts – member and jobs page logic</li>
+        </ul>
+      </div>
+      <div class="section">
+        <h3>Summary</h3>
+        <p>The frontend is organized around route-driven pages and feature-specific UI sections. The most important maintenance points are navigation configuration, page-level state, and the appointment service that connects the app to the backend. This architecture is appropriate for the current project size and is easy to extend as new business features are added.</p>
+      </div>
+    </div>
+  </body>
+</html>

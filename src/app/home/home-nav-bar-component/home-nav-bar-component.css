@@ -1,0 +1,110 @@
+:host {
+  --nav-bg: #0d1b2a;              /* Deep slate dark background */
+  --light-blue-bg: #f0f9ff;       /* Light blue main background */
+  --primary-blue: #0284c7;        /* Sky blue action color */
+  --primary-hover: #0369a1;
+  --accent-gold: #e0a96d;         /* High-contrast brand gold */
+  --text-white: #ffffff;
+}
+
+/* NAVBAR BASE STYLING */
+.custom-navbar {
+  background-color: var(--nav-bg) !important;
+  border-bottom: 3px solid var(--primary-blue);
+  padding: 12px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* BRAND LOGO */
+.brand-text {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-white);
+  letter-spacing: 1px;
+}
+
+.brand-highlight {
+  color: var(--accent-gold);
+}
+
+/* MOBILE TOGGLER CONTRAST FIX */
+.navbar-toggler {
+  border-color: rgba(186, 230, 253, 0.5);
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28186, 230, 253, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* HIGH VISIBILITY NAV BUTTONS */
+.nav-btn {
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 6px;
+  transition: all 0.25 ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hub-in-a-Box Button */
+.btn-hub {
+  background-color: transparent;
+  color: #bae6fd;
+  border: 1.5px solid #bae6fd;
+}
+
+.btn-hub:hover {
+  background-color: #bae6fd;
+  color: #0d1b2a;
+}
+
+/* Marketplace Button */
+.btn-marketplace {
+  background-color: transparent;
+  color: var(--accent-gold);
+  border: 1.5px solid var(--accent-gold);
+}
+
+.btn-marketplace:hover {
+  background-color: var(--accent-gold);
+  color: #0d1b2a;
+}
+
+/* Link-Hub Button */
+.btn-linkhub {
+  background-color: var(--primary-blue);
+  color: var(--text-white);
+  border: 1.5px solid var(--primary-blue);
+}
+
+.btn-linkhub:hover {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+  box-shadow: 0 0 10px rgba(2, 132, 199, 0.5);
+}
+
+/* DASHBOARD CONTAINER */
+.dashboard {
+  background-color: var(--light-blue-bg);
+  min-height: calc(100vh - 75px);
+}
+
+.nav-buttons {
+  gap: 6px !important; /* Reduces space between buttons */
+}
+
+.nav-btn {
+  padding: 4px 10px !important; /* Smaller vertical and horizontal padding */
+  font-size: 0.78rem !important; /* Compact font size */
+  font-weight: 600;
+  border-radius: 6px !important; /* Slightly tighter border radius */
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.nav-btn i {
+  font-size: 0.75rem; /* Scales down icons proportionally */
+}

@@ -1,0 +1,19 @@
+.signup-card {
+  max-width: 500px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.error-message {
+  color: #d32f2f;
+  margin-top: 0.5rem;
+}
+
+.success-message {
+  color: #388e3c;
+  margin-top: 0.5rem;
+}

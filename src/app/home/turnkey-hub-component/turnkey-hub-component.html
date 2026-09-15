@@ -1,0 +1,140 @@
+<app-home-nav-bar-component />
+<div class="turnkey-wrapper">
+
+  <!-- HERO SECTION -->
+  <section class="turnkey-hero text-center text-white py-5">
+    <div class="container py-4">
+      <span class="badge bg-gold text-dark mb-3 px-3 py-2 rounded-pill fw-bold text-uppercase tracking-wider">
+        <i class="bi bi-cpu-fill me-1"></i> Deployment Infrastructure
+      </span>
+      <h1 class="display-4 fw-bold mb-3">Turnkey Hardware & Software Packages</h1>
+      <p class="lead max-w-750 mx-auto opacity-90 mb-4">
+        All-in-one operational kits deployed, installed, and supported on-site by our local 
+        <strong>Youth Techno-Agent Field Network</strong>.
+      </p>
+
+      <!-- AGENT STATS BADGES -->
+      <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+        <div class="stat-pill">
+          <i class="bi bi-patch-check-fill text-gold me-2"></i>
+          <span>On-Site Deployment & Setup</span>
+        </div>
+        <div class="stat-pill">
+          <i class="bi bi-people-fill text-gold me-2"></i>
+          <span>Youth Techno-Agent Support</span>
+        </div>
+        <div class="stat-pill">
+          <i class="bi bi-lightning-charge-fill text-gold me-2"></i>
+          <span>Plug-and-Play Kits</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES SECTION -->
+  <section class="packages-section py-5">
+    <div class="container">
+
+      <div class="text-center mb-5">
+        <h2 class="fw-bold text-dark-blue display-6 mb-2">Ready-to-Deploy Turnkey Bundles</h2>
+        <p class="text-muted">Choose a package tailored for your commercial market or institution.</p>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+
+        <div class="col-12 col-lg-6" *ngFor="let pkg of packages">
+          <div 
+            class="card package-card h-100 border-0 rounded-4 shadow-sm overflow-hidden d-flex flex-column"
+            [class.highlighted-card]="pkg.featured">
+
+            <!-- CARD HEADER -->
+            <div class="package-card-header p-4 position-relative">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span 
+                  class="badge px-3 py-2 rounded-pill fs-7 text-uppercase fw-bold"
+                  [ngClass]="{
+                    'bg-gold text-dark': pkg.badgeType === 'micro',
+                    'bg-info-subtle text-info-emphasis': pkg.badgeType === 'education'
+                  }">
+                  {{ pkg.badge }}
+                </span>
+                <span *ngIf="pkg.featured" class="badge bg-danger rounded-pill px-3 py-2">
+                  Most Popular
+                </span>
+              </div>
+
+              <h3 class="h3 fw-bold text-dark-blue mb-2">{{ pkg.title }}</h3>
+              <p class="text-secondary small mb-0">{{ pkg.tagline }}</p>
+            </div>
+
+            <!-- CARD BODY FEATURES -->
+            <div class="card-body p-4 flex-grow-1">
+              <h4 class="fs-6 fw-bold text-uppercase text-muted tracking-wider mb-3">Included Equipment & Services</h4>
+              
+              <ul class="list-unstyled feature-list mb-0">
+                <li *ngFor="let item of pkg.features" class="d-flex align-items-start mb-3">
+                  <div class="feature-icon-box me-3 flex-shrink-0">
+                    <i [class]="'bi ' + item.icon"></i>
+                  </div>
+                  <div>
+                    <strong class="d-block text-dark-blue">{{ item.title }}</strong>
+                    <span class="text-muted small fs-6">{{ item.description }}</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- CARD FOOTER -->
+            <div class="card-footer bg-light p-4 border-top">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <div>
+                  <span class="text-muted small d-block">Starting Kit Cost</span>
+                  <strong class="fs-3 text-dark-blue fw-bold">{{ pkg.price }}</strong>
+                  <span class="text-muted small d-block">{{ pkg.priceSubtext }}</span>
+                </div>
+              </div>
+
+              <a 
+                [href]="getWhatsAppUrl(pkg.whatsAppMsg)" 
+                target="_blank" 
+                class="btn w-100 py-3 rounded-3 fw-bold d-flex align-items-center justify-content-center"
+                [ngClass]="pkg.featured ? 'btn-whatsapp-primary' : 'btn-whatsapp-outline'">
+                <i class="bi bi-whatsapp fs-5 me-2"></i> Request {{ pkg.badge }} Kit
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TECHNO-AGENT NETWORK CALLOUT BANNER -->
+  <section class="agent-banner bg-dark-blue text-white py-5">
+    <div class="container">
+      <div class="row align-items-center gy-4">
+        <div class="col-lg-8">
+          <div class="d-flex align-items-center mb-3">
+            <i class="bi bi-shield-check text-gold fs-1 me-3"></i>
+            <div>
+              <h3 class="fw-bold mb-1">Supported by Youth Techno-Agents</h3>
+              <p class="mb-0 text-light-blue">
+                Every bundle includes on-site installation, hardware configuration, and 2 weeks of hands-on training from a trained field agent in your local area.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <a [href]="getWhatsAppUrl('Hi! I want to inquire about on-site field support for turnkey installations.')" 
+             target="_blank" 
+             class="btn btn-gold rounded-pill px-4 py-3 fw-bold">
+            <i class="bi bi-headset me-2 fs-5"></i> Speak with Field Agent
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>

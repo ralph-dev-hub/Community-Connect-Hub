@@ -1,0 +1,34 @@
+<!-- Responsive Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color:#10203F;">
+  <div class="container">
+    <!-- Logo -->
+    <a class="navbar-brand" href="/welcome">
+      <img src="assets/img/logos/logo.png" width="141" alt="logo" />
+    </a>
+
+    <!-- Toggler for mobile -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topNav"
+      aria-controls="topNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse justify-content-end" id="topNav">
+      <div class="nav-buttons d-flex flex-column flex-lg-row align-items-start align-items-lg-center">
+        
+     
+
+        <!-- /sign-up: show login -->
+        <ng-container *ngIf="currentRoute === '/schools-sign-up'">
+          <button class="btn btn-primary mb-2 mb-lg-0 me-lg-2 w-100 w-lg-auto" (click)="login()">
+            <i class="fas fa-sign-in-alt"></i> Login
+          </button>
+          <button class="btn btn-light w-100 w-lg-auto" (click)="goToWelcome()">
+            <i class="fas fa-times"></i> Close
+          </button>
+        </ng-container>
+
+      </div>
+    </div>
+  </div>
+</nav>

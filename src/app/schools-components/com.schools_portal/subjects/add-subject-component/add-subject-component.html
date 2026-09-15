@@ -1,0 +1,52 @@
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title text-primary">Add New Subject</h5>
+                <div *ngIf="successMessage" class="alert alert-success">
+                    {{ successMessage }}
+                </div>
+
+                <!-- Error Message -->
+                <div *ngIf="errorMessage" class="alert alert-danger">
+                    {{ errorMessage }}
+                </div>
+                <form (ngSubmit)="onAddSubject()" #subjectForm="ngForm">
+
+                    <!-- Hidden School Code -->
+                    <input type="hidden" name="schoolCode" [(ngModel)]="newSubject.schoolCode">
+
+                    <!-- Subject Name -->
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Subject Name</label>
+                        <input type="text" id="name" name="name" class="form-control" [(ngModel)]="newSubject.name"
+                            required>
+                    </div>
+
+                    <!-- Class Level -->
+                    <div class="mb-3">
+                        <label for="class_level" class="form-label">Class Level</label>
+                        <input type="text" id="class_level" name="class_level" class="form-control"
+                            [(ngModel)]="newSubject.class_level" placeholder="e.g. Form 1–4" required>
+                    </div>
+
+                    <!-- Status -->
+                    <div class="mb-3">
+                        <label for="status" class="form-label">Status</label>
+                        <select id="status" name="status" class="form-select" [(ngModel)]="newSubject.status" required>
+                            <option value="">Select status</option>
+                            <option value="Compulsory">Compulsory</option>
+                            <option value="Elective">Elective</option>
+                        </select>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-success" [disabled]="!subjectForm.form.valid">
+                        Add Subject
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

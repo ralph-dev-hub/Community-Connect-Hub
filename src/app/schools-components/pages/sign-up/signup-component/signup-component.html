@@ -1,0 +1,101 @@
+<div class="bootstrap-wrapper">
+  <div class="container">
+    <div class="row justify-content-center mt-4">
+      <div class="col-lg-6 col-md-8 col-sm-12">
+
+        <!-- Logo -->
+        <div class="text-center mb-3">
+          <img src="assets/img/logos/logo-footer.png" alt="EduConnect Logo" class="img-fluid" style="max-width: 150px;">
+        </div>
+
+        <!-- Title -->
+        <h2 class="text-center mb-4">{{ schoolName }}</h2>
+        <a class="text-center">If you belong to {{ schoolName }}, sign up to access your school’s portal. </a>
+        <hr>
+
+        <!-- Sign Up Form -->
+        <form #signUpForm="ngForm" (ngSubmit)="signUp()" novalidate>
+          <mat-card class="signup-card">
+            <mat-card-title>Sign Up</mat-card-title>
+            <mat-card-content>
+
+              <!-- Firstname -->
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Firstname</mat-label>
+                <input matInput required minlength="2" [(ngModel)]="user.firstName" name="firstName"
+                  #firstName="ngModel" placeholder="Enter your firstname">
+                <mat-error *ngIf="firstName.invalid && firstName.touched">
+                  First name is required (min 2 characters).
+                </mat-error>
+              </mat-form-field>
+
+              <!-- Lastname -->
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Surname</mat-label>
+                <input matInput required [(ngModel)]="user.lastName" name="lastName" #lastName="ngModel"
+                  placeholder="Enter your lastname">
+                <mat-error *ngIf="lastName.invalid && lastName.touched">
+                  Last name is required.
+                </mat-error>
+              </mat-form-field>
+
+              <!-- Registration ID -->
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Registration ID</mat-label>
+                <input matInput required minlength="4" [(ngModel)]="user.registrationId" name="registrationId"
+                  #registrationId="ngModel" placeholder="Enter your registration ID">
+                <mat-error *ngIf="registrationId.invalid && registrationId.touched">
+                  Registration ID must be at least 4 characters.
+                </mat-error>
+              </mat-form-field>
+
+              <!-- Password -->
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Password</mat-label>
+                <input matInput required minlength="6" [(ngModel)]="user.password" name="password" type="password"
+                  #password="ngModel" placeholder="Enter your password">
+                <mat-error *ngIf="password.invalid && password.touched">
+                  Password must be at least 6 characters.
+                </mat-error>
+              </mat-form-field>
+
+              <!-- Confirm Password -->
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Re-enter Password</mat-label>
+                <input matInput required [(ngModel)]="passwordConfirm" name="passwordConfirm" type="password"
+                  #passwordConfirmField="ngModel" placeholder="Re-enter your password">
+                <mat-error *ngIf="passwordConfirmField.touched && passwordConfirm !== user.password">
+                  Passwords do not match.
+                </mat-error>
+              </mat-form-field>
+
+              <!-- Inline messages -->
+              <mat-error *ngIf="errorMessage" class="error-message">
+                {{ errorMessage }}
+              </mat-error>
+              <mat-error *ngIf="successMessage" class="success-message">
+                {{ successMessage }}
+                <a *ngIf="showLoginLink" [attr.href]="'welcome/schools/' + schoolCode + '/login'">
+                  Click here to log in
+                </a>
+              </mat-error>
+
+            </mat-card-content>
+
+            <mat-card-actions>
+              <button mat-raised-button color="primary" type="submit" [disabled]="signUpForm.invalid"
+                class="full-width">
+                Sign Up
+              </button>
+            </mat-card-actions>
+          </mat-card>
+        </form>
+
+
+      </div>
+    </div>
+  </div>
+</div>
+<span class="text-center mt-3">
+  <hr>
+</span>

@@ -1,0 +1,32 @@
+<!-- Responsive Navbar -->
+<nav class="navbar navbar-expand-lg custom-navbar">
+    <div class="container">
+        
+ 
+
+        <!-- Toggler for mobile -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topNav"
+            aria-controls="topNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+<!-- Collapsible content -->
+<div class="collapse navbar-collapse justify-content-end" id="topNav">
+    <div class="nav-buttons d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-1.5 mt-2 mt-lg-0">
+
+        <button class="nav-btn btn-hub btn-sm" (click)="HubInBox()">
+            <i class="fas fa-box-open me-1"></i> Hub-in-a-Box
+        </button>
+
+        <button class="nav-btn btn-marketplace btn-sm" (click)="Marketplace()">
+            <i class="fas fa-store me-1"></i> Marketplace
+        </button>
+
+        <button class="nav-btn btn-linkhub btn-sm" (click)="LinkHub()">
+            <i class="fas fa-network-wired me-1"></i> Link-Hub
+        </button>
+
+    </div>
+</div>
+    </div>
+</nav>

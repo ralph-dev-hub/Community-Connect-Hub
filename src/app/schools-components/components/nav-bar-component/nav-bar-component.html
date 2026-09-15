@@ -1,0 +1,36 @@
+<section class="py-3" style="background-color:#10203F;">
+  <div class="container" id="topNav">
+    <div class="row justify-content-between">
+      <div class="col-auto"><a class="navbar-brand" href="/welcome"><img src="assets/img/logos/logo.png" width="141"
+            alt="logo" /></a></div>
+      <div class="col-auto order-2 d-none d-sm-block">
+        <span class="nav-link">
+          <ng-container *ngIf="!isLoggedIn; else loggedInBlock">
+            <button class="btn btn-secondary" (click)="login()">Login</button>
+          </ng-container>
+
+          <ng-template #loggedInBlock>
+            <span class="user-info">
+              <img src="assets/img/gallery/john.png" alt="User" class="user-avatar" />
+              <span class="user-name">{{ user?.firstName || 'Guest' }}</span>
+              <button class="btn btn-secondary logout-btn" type="button" (click)="logout()">Logout</button>
+            </span>
+          </ng-template>
+        </span>
+      </div>
+
+      <div class="col-auto d-none d-lg-block">
+        <div class="d-flex align-items-center">
+          <p class="mb-0 me-3 text-primary text-end fw-bolder lh-1 opacity-50">SEARCH <br />ANYTHING</p>
+          <form>
+            <div class="input-group d-flex flex-end-center">
+              <input class="form-control form-eduprixsearch-control rounded-pill" id="formGroupExampleInput" type="text"
+                placeholder="Ex: Modern Art" /><img class="input-box-icon" src="assets/img/illustrations/search.png"
+                width="36" alt="" />
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
