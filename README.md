@@ -1,3 +1,9 @@
+<<<<<<< HEAD
+=======
+# Community-Connect-Hub
+Community Connect Hub is an inclusive digital platform that unites key players across education, commerce, employment, and professional services. By integrating learning, business solutions, career opportunities, and knowledge-sharing, the hub fosters collaboration and empowers communities to thrive in today’s connected world.
+
+>>>>>>> 39edc0810da4269eacbfec30434459b2e1ece35e
 # Frontend Developer Guide
 
 This document describes the installation, structure, feature flow, and maintenance model of the Angular frontend for the Isilo web application.
@@ -426,3 +432,8 @@ http://localhost:4200
 - If the site grows significantly, it may be helpful to introduce a more structured state solution or shared service layer for cross-page data.
 
 This guide should give a developer enough context to navigate the frontend confidently, understand the route structure, and modify page-specific features without breaking the app’s architecture.
+<<<<<<< HEAD
+=======
+
+Access here https://isilolinkhub.co.zw/home/trade-civic-link-hub
+>>>>>>> 39edc0810da4269eacbfec30434459b2e1ece35e
